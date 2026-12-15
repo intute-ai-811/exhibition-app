@@ -1,0 +1,398 @@
+{
+  "info": {
+    "name": "ExhibitionApp ↔ ERP API",
+    "description": "See ExhibitionApp_ERP_API.md. Set email/password in the collection variables, run Login first: it stores {{token}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.intute.biz/api"
+    },
+    {
+      "key": "appVersion",
+      "value": "1.0.0"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "exhibitionId",
+      "value": ""
+    },
+    {
+      "key": "erpLeadId",
+      "value": ""
+    },
+    {
+      "key": "clientVisitorId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.token) pm.collectionVariables.set(\"token\", j.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Options (categories, importance, client)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/options",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "options"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "3. Active exhibitions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/exhibitions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "exhibitions"
+          ]
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.length) pm.collectionVariables.set(\"exhibitionId\", j[0].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Lookup by email or mobile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/visitors/lookup?mobile=9876543210&email=anita@abcmotors.com",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "visitors",
+            "lookup"
+          ],
+          "query": [
+            {
+              "key": "mobile",
+              "value": "9876543210"
+            },
+            {
+              "key": "email",
+              "value": "anita@abcmotors.com"
+            }
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "5. Create visitor (safe to re-send)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/visitors",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "visitors"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_visitor_id\": \"{{clientVisitorId}}\",\n  \"exhibition_id\": {{exhibitionId}},\n  \"name\": \"Anita Sharma\",\n  \"designation\": \"Purchase Manager\",\n  \"email\": \"anita@abcmotors.com\",\n  \"mobile\": \"+91 98765 43210\",\n  \"company_name\": \"ABC Motors Pvt Ltd\",\n  \"importance\": \"important\",\n  \"comments\": \"Needs 200 controllers per month from April.\",\n  \"card_ocr_text\": \"ABC MOTORS PVT LTD\\nAnita Sharma\",\n  \"registered_at\": \"2027-01-17T11:42:05+05:30\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": ""
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "if (!pm.collectionVariables.get(\"clientVisitorId\")) pm.collectionVariables.set(\"clientVisitorId\", require(\"uuid\").v4());"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.erp_lead_id) pm.collectionVariables.set(\"erpLeadId\", j.erp_lead_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Get visitor",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/visitors/{{erpLeadId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}"
+          ]
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "7. Update visitor (only sent fields)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/visitors/{{erpLeadId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"importance\": \"important\",\n  \"comments\": \"Met again on day 2.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": ""
+      }
+    },
+    {
+      "name": "8. Upload photo (selfie / card / other)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/visitors/{{erpLeadId}}/photos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}",
+            "photos"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "kind",
+              "value": "selfie",
+              "type": "text"
+            },
+            {
+              "key": "client_photo_id",
+              "value": "{{$guid}}",
+              "type": "text"
+            }
+          ]
+        },
+        "description": "Pick a JPEG/PNG/WebP file (max 10 MB) for photo."
+      }
+    },
+    {
+      "name": "9. View a stored photo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/exhibition-app/photos/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "exhibition-app",
+            "photos",
+            "1"
+          ]
+        },
+        "description": "Replace 1 with a photo id from step 6."
+      }
+    }
+  ]
+}

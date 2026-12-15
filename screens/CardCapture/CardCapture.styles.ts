@@ -1,58 +1,53 @@
-// ===================== CaptureCard.styles.ts =====================
 import { StyleSheet } from 'react-native';
+import { colors } from '../../src/ui/theme';
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#000',
-  },
-  camera: {
-    flex: 1,
-  },
-  captureButton: {
-    position: 'absolute',
-    bottom: 40,
-    alignSelf: 'center',
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    backgroundColor: '#FFFFFF',
-    // Added for centering the inner circle/activity indicator
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  // --- NEW STYLE FOR INNER CAPTURE BUTTON (to handle the press effect / loading) ---
-  captureInnerCircle: { 
-    width: 60, // Slightly smaller than button width (70)
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: 'rgba(0, 0, 0, 0.4)', // Darker inner circle for contrast
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-  },
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  // --- NEW STYLE FOR RESULT OVERLAY ---
-  resultOverlay: {
-    position: 'absolute',
-    top: 50,
-    left: 20,
-    right: 20,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
-    padding: 12,
-    borderRadius: 8,
-    zIndex: 10, // Ensure it sits above the camera view
-  },
-  // --- NEW STYLE FOR TEXT IN THE RESULT OVERLAY ---
-  resultText: {
-    color: '#D8FFD8', // Light green for success
-    fontSize: 14,
-    fontWeight: '600',
-    marginBottom: 4,
-  },
+const dark = '#101D2D';
+export default StyleSheet.create({
+  screen: { flex: 1, backgroundColor: dark },
+  cameraArea: { flex: 1, backgroundColor: '#060D16', overflow: 'hidden', position: 'relative' },
+  absoluteFill: { ...StyleSheet.absoluteFillObject },
+  overlay: { ...StyleSheet.absoluteFillObject, justifyContent: 'center', alignItems: 'center' },
+  guide: { width: '87%', maxWidth: 560, aspectRatio: 1.65, position: 'relative' },
+  corner: { position: 'absolute', width: 29, height: 29, borderColor: '#80F2CA' },
+  topLeft: { top: 0, left: 0, borderTopWidth: 3, borderLeftWidth: 3, borderTopLeftRadius: 10 },
+  topRight: { top: 0, right: 0, borderTopWidth: 3, borderRightWidth: 3, borderTopRightRadius: 10 },
+  bottomLeft: { bottom: 0, left: 0, borderBottomWidth: 3, borderLeftWidth: 3, borderBottomLeftRadius: 10 },
+  bottomRight: { bottom: 0, right: 0, borderBottomWidth: 3, borderRightWidth: 3, borderBottomRightRadius: 10 },
+  guideText: { color: '#FFFFFF', backgroundColor: 'rgba(8,20,34,0.85)', borderRadius: 8, paddingVertical: 8, paddingHorizontal: 12, fontWeight: '600', textAlign: 'center', fontSize: 13, marginTop: 16 },
+  topBar: { position: 'absolute', top: 14, left: 16, right: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  sidePill: { backgroundColor: 'rgba(8,20,34,0.88)', padding: 11, borderRadius: 10 },
+  sideText: { color: '#FFFFFF', fontWeight: '700', fontSize: 13 },
+  lightButton: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 15, backgroundColor: 'rgba(8,20,34,0.88)', borderRadius: 10 },
+  lightActive: { backgroundColor: '#F8D77D' },
+  lightText: { color: '#FFFFFF', fontWeight: '700' },
+  lightActiveText: { color: '#382C12' },
+  focus: { position: 'absolute', width: 60, height: 60, borderWidth: 2, borderColor: '#F8D77D', borderRadius: 10 },
+  bottom: { paddingHorizontal: 16, paddingVertical: 14, gap: 12, backgroundColor: dark },
+  controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  sideButton: { flex: 1, minHeight: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: '#24364D', borderRadius: 12, padding: 8 },
+  controlText: { color: '#FFFFFF', fontWeight: '700', fontSize: 13, textAlign: 'center' },
+  shutter: { width: 70, height: 70, borderRadius: 35, borderWidth: 3, borderColor: '#FFFFFF', padding: 5, justifyContent: 'center', alignItems: 'center' },
+  shutterInner: { flex: 1, width: '100%', borderRadius: 30, backgroundColor: '#FFFFFF' },
+  disabled: { opacity: 0.45 },
+  instruction: { color: '#D5E1ED', textAlign: 'center', lineHeight: 19, fontSize: 13 },
+  photo: { width: '100%', flex: 1, backgroundColor: '#080F19' },
+  title: { color: colors.ink, fontSize: 23, fontWeight: '800', letterSpacing: -0.4 },
+  sub: { color: colors.muted, fontSize: 14, lineHeight: 21 },
+  resultScreen: { flex: 1, backgroundColor: colors.background },
+  resultScroll: { padding: 16, gap: 12, maxWidth: 680, alignSelf: 'center', width: '100%' },
+  resultCard: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 16, backgroundColor: colors.surface, gap: 12 },
+  resultLabel: { color: colors.muted, fontSize: 12, fontWeight: '600', marginBottom: 3 },
+  resultValue: { color: colors.ink, fontSize: 16, fontWeight: '600' },
+  warn: { backgroundColor: colors.amberSoft, borderRadius: 12, padding: 12 },
+  warnText: { color: colors.amber, fontSize: 13, lineHeight: 20, fontWeight: '600' },
+  success: { backgroundColor: colors.greenSoft, padding: 12, borderRadius: 12 },
+  successText: { color: colors.green, fontWeight: '700', fontSize: 13 },
+  resultBottom: { backgroundColor: colors.surface, padding: 12, gap: 8, borderTopWidth: 1, borderColor: colors.border },
+  fallback: { flex: 1, justifyContent: 'center', padding: 24, gap: 14, maxWidth: 550, alignSelf: 'center', width: '100%' },
+  previewTop: { padding: 14, backgroundColor: dark, gap: 4 },
+  previewTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '700' },
+  previewHint: { color: '#D5E1ED', fontSize: 13, lineHeight: 19 },
+  previewActions: { flexDirection: 'row', gap: 10 },
+  equal: { flex: 1, minWidth: 0 },
+  link: { color: colors.primary, fontWeight: '700', textAlign: 'center', paddingVertical: 12 },
 });
-
-export default styles;

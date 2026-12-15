@@ -1,44 +1,49 @@
 import { StyleSheet } from 'react-native';
+import { colors, radius } from '../../src/ui/theme';
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-    paddingHorizontal: 24,
-    paddingTop: 60,
-  },
-
-  logo: {
-    width: 260,
-    height: 140,
-    alignSelf: 'center',
-    marginBottom: 50,
-  },
-
-  button: {
-    width: '100%',
-    paddingVertical: 18,
-    borderRadius: 16,
-    backgroundColor: '#2563EB',
-    marginBottom: 18,
-    alignItems: 'center',
-
-    // iOS shadow
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-
-    // Android shadow
-    elevation: 6,
-  },
-
-  buttonText: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: '#FFFFFF',
-    letterSpacing: 0.3,
-  },
+export default StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  scroll: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24, gap: 18, width: '100%', maxWidth: 680, alignSelf: 'center' },
+  brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  logo: { width: 100, height: 60 },
+  appName: { color: colors.ink, fontSize: 20, fontWeight: '800', letterSpacing: -0.5 },
+  date: { color: colors.muted, fontSize: 13, marginTop: 4 },
+  heading: { color: colors.ink, fontSize: 28, lineHeight: 34, fontWeight: '800', letterSpacing: -0.7 },
+  sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  logout: {borderWidth:1,borderColor:colors.border,backgroundColor:colors.surface,borderRadius:10,paddingHorizontal:14,minHeight:44,justifyContent:'center'},
+  logoutText:{color:colors.red,fontWeight:'700',fontSize:14},
+  sectionTitle: { color: colors.ink, fontWeight: '700', fontSize: 17 },
+  link: { color: colors.primary, fontWeight: '700', fontSize: 14, paddingVertical: 12 },
+  statsRow: { flexDirection: 'row', gap: 10 },
+  stat: { flex: 1, minWidth: 0, backgroundColor: colors.surface, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: colors.border },
+  statValue: { color: colors.ink, fontSize: 30, fontWeight: '800', fontVariant: ['tabular-nums'], marginBottom: 4 },
+  statLabel: { color: colors.muted, fontSize: 12, fontWeight: '600' },
+  hero: { borderRadius: radius.card, backgroundColor: colors.primaryDark, padding: 20, gap: 20 },
+  heroRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 14 },
+  heroText: { flex: 1 },
+  heroTitle: { fontSize: 23, fontWeight: '800', color: '#FFFFFF', letterSpacing: -0.5 },
+  heroDescription: { color: '#D7E7FA', marginTop: 7, lineHeight: 20, fontSize: 14 },
+  cardMark: { width: 68, height: 52, borderWidth: 2, borderColor: '#86C4FA', borderRadius: 10, padding: 9, gap: 4, justifyContent: 'center' },
+  markBar: { height: 4, backgroundColor: '#D7E7FA', borderRadius: 2 },
+  heroAction: { backgroundColor: '#FFFFFF', borderRadius: 12, minHeight: 48, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, gap: 8 },
+  heroActionText: { color: colors.primaryDark, fontSize: 15, fontWeight: '800' },
+  arrow: { color: colors.primary, fontSize: 21, fontWeight: '700' },
+  quickRow: { flexDirection: 'row', gap: 10 },
+  quick: { flex: 1, minWidth: 0, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, padding: 15, gap: 6, minHeight: 92, justifyContent: 'space-between' },
+  quickTitle: { color: colors.ink, fontWeight: '700', fontSize: 15 },
+  quickSub: { color: colors.muted, fontSize: 12, lineHeight: 17 },
+  panel: { borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  recentRow: { padding: 13, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 70 },
+  recentBorder: { borderTopWidth: 1, borderColor: colors.border },
+  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySoft },
+  avatarText: { color: colors.primaryDark, fontWeight: '800', fontSize: 14 },
+  person: { flex: 1, minWidth: 0, gap: 3 },
+  name: { fontSize: 15, fontWeight: '700', color: colors.ink },
+  detail: { color: colors.muted, fontSize: 12 },
+  empty: { color: colors.muted, padding: 18, lineHeight: 21 },
+  draft: { borderWidth: 1, borderColor: '#AFC9E9', borderRadius: 14, padding: 14, backgroundColor: colors.primarySoft, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  draftTitle: { color: colors.primaryDark, fontSize: 15, fontWeight: '700' },
+  error: { color: colors.red, marginBottom: 4, lineHeight: 20 },
+  footer: { borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, paddingHorizontal: 20, paddingVertical: 5, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
+  footerLink: { color: colors.primaryDark, fontSize: 14, fontWeight: '700', paddingVertical: 12 },
 });
-
-export default styles;

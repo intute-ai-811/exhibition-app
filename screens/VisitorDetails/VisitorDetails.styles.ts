@@ -1,133 +1,34 @@
 import { StyleSheet } from 'react-native';
+import { colors, radius } from '../../src/ui/theme';
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: 1,
-    backgroundColor: '#EEF2FF', // subtle tech tint
-    padding: 20,
-    justifyContent: 'center',
-  },
-
-  card: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 22,
-    padding: 24,
-
-    shadowColor: '#1E3A8A',
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 10 },
-    elevation: 6,
-  },
-
-  /* ===== HEADERS ===== */
-
-  title: {
-    fontSize: 26,
-    fontWeight: '700',
-    color: '#0F172A',
-    marginBottom: 6,
-  },
-
-  subtitle: {
-    fontSize: 14,
-    color: '#64748B',
-    marginBottom: 22,
-  },
-
-  sectionTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: '#1E293B',
-    marginTop: 22,
-    marginBottom: 10,
-    letterSpacing: 0.6,
-    textTransform: 'uppercase',
-  },
-
-  /* ===== FIELD LABEL ===== */
-
-  fieldLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#334155',
-    marginBottom: 6,
-  },
-
-  /* ===== INPUTS ===== */
-
-  input: {
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    paddingVertical: 15,
-    marginBottom: 16,
-    fontSize: 15,
-    color: '#0F172A',
-    backgroundColor: '#F8FAFC',
-  },
-
-  commentsInput: {
-    height: 130,
-    textAlignVertical: 'top',
-  },
-
-  /* ===== OPTION / CHIP GROUP ===== */
-
-  optionGroup: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 10,
-  },
-
-  optionChip: {
-    paddingVertical: 8,
-    paddingHorizontal: 14,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    backgroundColor: '#FFFFFF',
-  },
-
-  optionChipActive: {
-    backgroundColor: '#7C3AED',
-    borderColor: '#7C3AED',
-  },
-
-  optionChipText: {
-    fontSize: 14,
-    color: '#0F172A',
-    fontWeight: '600',
-  },
-
-  optionChipTextActive: {
-    color: '#FFFFFF',
-  },
-
-  /* ===== BUTTON ===== */
-
-  submitButton: {
-    backgroundColor: '#2563EB',
-    paddingVertical: 17,
-    borderRadius: 16,
-    alignItems: 'center',
-    marginTop: 20,
-
-    shadowColor: '#2563EB',
-    shadowOpacity: 0.35,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8,
-  },
-
-  submitText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
-    letterSpacing: 0.6,
-  },
+export default StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.background },
+  container: { padding: 16, paddingBottom: 22, gap: 12, width: '100%', maxWidth: 680, alignSelf: 'center' },
+  card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: radius.card, padding: 16, gap: 12 },
+  title: { fontSize: 23, fontWeight: '800', color: colors.ink, letterSpacing: -0.5 },
+  subtitle: { fontSize: 14, color: colors.muted, lineHeight: 20 },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: colors.ink },
+  fieldLabel: { color: colors.ink, fontSize: 13, fontWeight: '600', marginBottom: 6 },
+  input: { borderWidth: 1, borderColor: colors.border, borderRadius: radius.input, paddingHorizontal: 13, paddingVertical: 11, minHeight: 48, fontSize: 16, color: colors.ink, backgroundColor: '#FAFCFE' },
+  commentsInput: { minHeight: 100, textAlignVertical: 'top' },
+  optionGroup: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  optionChip: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 13, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, justifyContent: 'center' },
+  optionChipActive: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
+  optionChipText: { color: colors.ink, fontSize: 13, fontWeight: '600' },
+  optionChipTextActive: { color: colors.primaryDark, fontWeight: '700' },
+  sectionHint: { color: colors.muted, fontSize: 13, lineHeight: 18 },
+  banner: { borderRadius: 12, padding: 12, gap: 5, backgroundColor: colors.primarySoft },
+  bannerText: { color: colors.primaryDark, fontSize: 13, fontWeight: '600', lineHeight: 19 },
+  status: { flexDirection: 'row', alignItems: 'center', gap: 9, flexWrap: 'wrap' },
+  actionRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  optionalButton: { flex: 1, minHeight: 48, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, justifyContent: 'center' },
+  actionText: { color: colors.primaryDark, fontWeight: '700', fontSize: 14 },
+  remove: { color: colors.red, fontSize: 13, fontWeight: '700' },
+  danger: { color: colors.red, fontWeight: '700', textAlign: 'center', padding: 12, fontSize: 14 },
+  footer: { padding: 12, borderTopWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, gap: 8 },
+  footerRow: { flexDirection: 'row', gap: 8 },
+  footerItem: { flex: 1, minWidth: 0 },
+  footerHint: { color: colors.muted, fontSize: 12, textAlign: 'center' },
+  submitButton: { backgroundColor: colors.primary, minHeight: 52, padding: 14, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  submitText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15, textAlign: 'center' },
 });
-
-export default styles;

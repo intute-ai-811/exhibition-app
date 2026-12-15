@@ -7,7 +7,11 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "test:logic": "node --test tests/*.test.cjs",
+    "test:db": "node tests/database-integration.cjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run test:logic && npm run test:db && npm test -- --runInBand --watch=false"
   },
   "dependencies": {
     "@react-native-ml-kit/text-recognition": "^2.0.0",
@@ -48,6 +52,6 @@
     "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.4"
   }
 }

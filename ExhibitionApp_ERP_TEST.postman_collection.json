@@ -1,0 +1,738 @@
+{
+  "info": {
+    "name": "ExhibitionApp ERP — dedicated TEST exhibition #2",
+    "description": "TEST ONLY against production. Use Rahul's personal Compage test account. Use fictional data and non-identifying photos only. Run 1, 2, 3, 4, 5, 6, 7; run 6 again before 8, then 9. Set confirmFictionalData=YES before any writes. Do not export populated credentials, tokens, or a live session. A current Postman version supporting pm.execution.skipRequest() is required. For a genuinely new fictional visitor, clear clientVisitorId, registeredAt and clientPhotoId manually; do not clear them for a retry.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "appVersion",
+      "value": "1.0"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "company",
+      "value": ""
+    },
+    {
+      "key": "ownerUserId",
+      "value": ""
+    },
+    {
+      "key": "verifiedExhibitionId",
+      "value": ""
+    },
+    {
+      "key": "erpLeadId",
+      "value": ""
+    },
+    {
+      "key": "verifiedLeadId",
+      "value": ""
+    },
+    {
+      "key": "clientVisitorId",
+      "value": ""
+    },
+    {
+      "key": "registeredAt",
+      "value": ""
+    },
+    {
+      "key": "clientPhotoId",
+      "value": ""
+    },
+    {
+      "key": "photoId",
+      "value": ""
+    },
+    {
+      "key": "confirmFictionalData",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/auth/login",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "protocol": "https"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "[\"token\",\"company\",\"verifiedExhibitionId\",\"erpLeadId\",\"verifiedLeadId\",\"photoId\",\"confirmFictionalData\"].forEach(k => pm.collectionVariables.set(k, \"\"));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"Login succeeded\", () => pm.expect(pm.response.code).to.equal(200));",
+              "if (pm.response.code === 200 && typeof j.token === \"string\" && j.token && Number.isSafeInteger(j.user_id) && j.user_id > 0) {",
+              "  const cv = pm.collectionVariables;",
+              "  if (String(cv.get(\"ownerUserId\")) !== String(j.user_id)) {",
+              "    [\"clientVisitorId\",\"registeredAt\",\"clientPhotoId\"].forEach(k => cv.set(k, \"\"));",
+              "  }",
+              "  cv.set(\"ownerUserId\", String(j.user_id));",
+              "  cv.set(\"token\", j.token);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Options (categories, importance, client)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/options",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "options"
+          ],
+          "protocol": "https"
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "cv.set(\"company\", \"\"); cv.set(\"verifiedExhibitionId\", \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"Compage test account\", () => pm.expect(j.client.value).to.equal(\"compage\"));",
+              "if (pm.response.code === 200 && j.client && j.client.value === \"compage\") pm.collectionVariables.set(\"company\", \"compage\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Active exhibitions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/exhibitions",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "exhibitions"
+          ],
+          "protocol": "https"
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "cv.set(\"verifiedExhibitionId\", \"\"); requireCondition(cv.get(\"company\") === \"compage\", \"Confirm Compage via Options first.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "const norm = name => String(name).trim().replace(/[‐‑‒–—−]/g, \"-\").replace(/\\s+/g, \" \").toLowerCase();",
+              "const matches = Array.isArray(j) ? j.filter(e => norm(e.name) === \"test - exhibitionapp integration\") : [];",
+              "const valid = pm.response.code === 200 && matches.length === 1 && matches[0].id === 2;",
+              "pm.test(\"Exact test exhibition #2\", () => pm.expect(valid).to.equal(true));",
+              "if (valid) pm.collectionVariables.set(\"verifiedExhibitionId\", \"2\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Lookup by email or mobile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/visitors/lookup?email=test01@example.com",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "visitors",
+            "lookup"
+          ],
+          "query": [
+            {
+              "key": "email",
+              "value": "test01@example.com"
+            }
+          ],
+          "protocol": "https"
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "requireCondition(cv.get(\"company\") === \"compage\" && String(cv.get(\"verifiedExhibitionId\")) === \"2\", \"Verify the designated test exhibition first.\");"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Create visitor (safe to re-send)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/visitors",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "visitors"
+          ],
+          "protocol": "https"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"client_visitor_id\": \"{{clientVisitorId}}\",\n  \"exhibition_id\": 2,\n  \"name\": \"TEST Visitor 01\",\n  \"email\": \"test01@example.com\",\n  \"company_name\": \"Test Company\",\n  \"importance\": \"important\",\n  \"comments\": \"Fictional ERP integration test.\",\n  \"card_ocr_text\": \"TEST CARD - fictional\",\n  \"registered_at\": \"{{registeredAt}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "",
+              "requireCondition(cv.get(\"company\") === \"compage\" && String(cv.get(\"verifiedExhibitionId\")) === \"2\", \"Run Options and Active exhibitions first; the dedicated test exhibition #2 must be confirmed.\");",
+              "requireCondition(cv.get(\"confirmFictionalData\") === \"YES\", \"Confirm only fictional test data by setting confirmFictionalData=YES.\");",
+              "",
+              "if (!cv.get(\"clientVisitorId\")) cv.set(\"clientVisitorId\", require(\"uuid\").v4());",
+              "if (!cv.get(\"registeredAt\")) cv.set(\"registeredAt\", new Date().toISOString().replace(/Z$/, \"+00:00\"));",
+              "pm.variables.set(\"clientVisitorId\", cv.get(\"clientVisitorId\"));",
+              "pm.variables.set(\"registeredAt\", cv.get(\"registeredAt\"));",
+              "cv.set(\"verifiedLeadId\", \"\");",
+              "cv.set(\"erpLeadId\", \"\");",
+              "const payload = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "requireCondition(payload.exhibition_id === 2 && /^TEST\\s+\\S/i.test(payload.name) && payload.email === \"test01@example.com\" && !payload.mobile,",
+              "  \"Only the fixed fictional visitor payload for test exhibition #2 is allowed.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "const good = [200,201].includes(pm.response.code) && j.success === true && Number.isSafeInteger(j.erp_lead_id) && j.erp_lead_id > 0;",
+              "pm.test(\"Created or idempotently updated test lead\", () => pm.expect(good).to.equal(true));",
+              "if (good) pm.collectionVariables.set(\"erpLeadId\", String(j.erp_lead_id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Get visitor",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/visitors/{{erpLeadId}}",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}"
+          ],
+          "protocol": "https"
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "",
+              "const id = cv.get(\"erpLeadId\");",
+              "requireCondition(/^[1-9][0-9]*$/.test(String(id)), \"Create the test visitor first.\");",
+              "pm.variables.set(\"erpLeadId\", String(id));",
+              "cv.set(\"verifiedLeadId\", \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "const cv = pm.collectionVariables;",
+              "const good = pm.response.code === 200 && j.exhibition && j.exhibition.id === 2 && j.client === \"compage\" && j.client_visitor_id === cv.get(\"clientVisitorId\") && String(j.erp_lead_id) === String(cv.get(\"erpLeadId\"));",
+              "pm.test(\"Lead belongs to dedicated test exhibition and UUID\", () => pm.expect(good).to.equal(true));",
+              "if (good) cv.set(\"verifiedLeadId\", String(j.erp_lead_id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Update visitor (only sent fields)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/visitors/{{erpLeadId}}",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}"
+          ],
+          "protocol": "https"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"importance\": \"important\",\n  \"comments\": \"Fictional test note updated.\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "",
+              "requireCondition(cv.get(\"company\") === \"compage\" && String(cv.get(\"verifiedExhibitionId\")) === \"2\", \"Run Options and Active exhibitions first; the dedicated test exhibition #2 must be confirmed.\");",
+              "requireCondition(cv.get(\"confirmFictionalData\") === \"YES\", \"Confirm only fictional test data by setting confirmFictionalData=YES.\");",
+              "",
+              "const id = cv.get(\"erpLeadId\");",
+              "requireCondition(/^[1-9][0-9]*$/.test(String(id)), \"Create the test visitor first.\");",
+              "pm.variables.set(\"erpLeadId\", String(id));",
+              "",
+              "requireCondition(String(cv.get(\"verifiedLeadId\")) === String(id), \"Run Get visitor to verify test lead ownership first.\");",
+              "cv.set(\"verifiedLeadId\", \"\");",
+              "",
+              "const payload = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "requireCondition(Object.keys(payload).every(k => [\"importance\",\"comments\"].includes(k)), \"This test update only changes priority and fictional comments.\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "pm.test(\"Updated same test lead\", () => pm.expect(pm.response.code === 200 && j.success === true && String(j.erp_lead_id) === String(pm.collectionVariables.get(\"erpLeadId\"))).to.equal(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Upload photo (selfie / card / other)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/visitors/{{erpLeadId}}/photos",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "visitors",
+            "{{erpLeadId}}",
+            "photos"
+          ],
+          "protocol": "https"
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            },
+            {
+              "key": "kind",
+              "value": "selfie",
+              "type": "text"
+            },
+            {
+              "key": "client_photo_id",
+              "value": "{{clientPhotoId}}",
+              "type": "text"
+            }
+          ]
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "",
+              "requireCondition(cv.get(\"company\") === \"compage\" && String(cv.get(\"verifiedExhibitionId\")) === \"2\", \"Run Options and Active exhibitions first; the dedicated test exhibition #2 must be confirmed.\");",
+              "requireCondition(cv.get(\"confirmFictionalData\") === \"YES\", \"Confirm only fictional test data by setting confirmFictionalData=YES.\");",
+              "",
+              "const id = cv.get(\"erpLeadId\");",
+              "requireCondition(/^[1-9][0-9]*$/.test(String(id)), \"Create the test visitor first.\");",
+              "pm.variables.set(\"erpLeadId\", String(id));",
+              "",
+              "requireCondition(String(cv.get(\"verifiedLeadId\")) === String(id), \"Run Get visitor to verify test lead ownership first.\");",
+              "cv.set(\"verifiedLeadId\", \"\");",
+              "",
+              "if (!cv.get(\"clientPhotoId\")) cv.set(\"clientPhotoId\", require(\"uuid\").v4());",
+              "pm.variables.set(\"clientPhotoId\", cv.get(\"clientPhotoId\"));",
+              "cv.set(\"photoId\", \"\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "const good = [200,201].includes(pm.response.code) && j.success === true && j.photo && Number.isSafeInteger(j.photo.id) && j.photo.id > 0;",
+              "pm.test(\"Test photo uploaded\", () => pm.expect(good).to.equal(true));",
+              "if (good) pm.collectionVariables.set(\"photoId\", String(j.photo.id));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. View a stored photo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "X-App-Version",
+            "value": "{{appVersion}}"
+          }
+        ],
+        "url": {
+          "raw": "https://api.intute.biz/api/exhibition-app/photos/{{photoId}}",
+          "host": [
+            "api",
+            "intute",
+            "biz"
+          ],
+          "path": [
+            "api",
+            "exhibition-app",
+            "photos",
+            "{{photoId}}"
+          ],
+          "protocol": "https"
+        },
+        "description": "Dedicated test exhibition #2. No real visitor details or photos."
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cv = pm.collectionVariables;",
+              "function requireCondition(condition, message) {",
+              "  if (!condition) {",
+              "    console.warn(message);",
+              "    pm.execution.skipRequest();",
+              "    throw new Error(message);",
+              "  }",
+              "}",
+              "requireCondition(!!cv.get(\"token\"), \"Run Login first.\");",
+              "pm.variables.set(\"token\", cv.get(\"token\"));",
+              "",
+              "const photoId = cv.get(\"photoId\");",
+              "requireCondition(/^[1-9][0-9]*$/.test(String(photoId)), \"Upload a fictional test photo first.\");",
+              "pm.variables.set(\"photoId\", String(photoId));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Authenticated image response\", () => {",
+              "  pm.expect(pm.response.code).to.equal(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^image\\/(jpeg|png|webp)/i);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
